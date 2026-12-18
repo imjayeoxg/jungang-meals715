@@ -1,0 +1,688 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0a0b">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Ctext y=%2750%27 font-size=%2748%27%3E%F0%9F%8D%9A%3C/text%3E%3C/svg%3E">
+  <meta name="description" content="부산중앙고등학교 오늘의 조식, 중식, 석식. 나이스 급식 정보를 한눈에 확인하세요.">
+  <title>부산중앙고등학교 | 오늘의 급식</title>
+  <!-- 단독 실행용: style.css와 app.js의 내용을 이 HTML에 포함했습니다. -->
+  <style>
+/* 색상 테마: 이 변수들을 수정한 뒤 index.html의 <style>에도 같은 CSS를 반영하세요. */
+:root {
+  color-scheme: dark;
+  --bg: #0a0a0b;
+  --panel: #101012;
+  --surface: rgba(255,255,255,.035);
+  --surface-hover: rgba(255,255,255,.06);
+  --line: rgba(255,255,255,.10);
+  --line-strong: rgba(255,255,255,.14);
+  --text: #f3f3f5;
+  --secondary: #b2b2bc;
+  --muted: #92929f;
+  --button-bg: #ededf0;
+  --button-text: #18181c;
+  --glow-indigo: rgba(91,92,255,.28);
+  --glow-violet: rgba(139,92,246,.22);
+  --glow-sky: rgba(56,189,248,.20);
+  --shadow: rgba(0,0,0,.45);
+  --noise: rgba(255,255,255,.045);
+  --error: #e3b9b9;
+  --allergy-text: #ffb4b4;
+  --allergy-bg: rgba(248,113,113,.09);
+  --allergy-line: rgba(248,113,113,.35);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif;
+  font-synthesis: none;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+body::before { content: ''; position: absolute; inset: 0 0 auto; height: 760px; pointer-events: none; z-index: -1; background-image: linear-gradient(var(--surface) 1px, transparent 1px), linear-gradient(90deg,var(--surface) 1px,transparent 1px); background-size: 72px 72px; mask-image: linear-gradient(to bottom,transparent, var(--bg) 25%,transparent); }
+body::after { content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 5; opacity: .24; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23fff' opacity='.16' filter='url(%23n)' d='M0 0h180v180H0z'/%3E%3C/svg%3E"); }
+a { color: inherit; text-decoration: none; }
+button, a { -webkit-tap-highlight-color: transparent; }
+button { font: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--text); outline-offset: 5px; }
+h1,h2,h3,p { margin: 0; }
+h1,h2,h3 { word-break: keep-all; }
+.emoji { font-family: 'Apple Color Emoji','Segoe UI Emoji',sans-serif; }
+.shell { width: min(1180px, calc(100% - 64px)); margin-inline: auto; }
+.site-nav { height: 80px; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 18px; font-size: 13px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 650; letter-spacing: -.03em; }
+.brand-icon { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; background: var(--surface-hover); border: 1px solid var(--line-strong); font-size: 17px; }
+.nav-link { display: flex; align-items: center; gap: 8px; color: var(--secondary); }
+.nav-link:hover { color: var(--text); }
+.hero { position: relative; isolation: isolate; text-align: center; padding: 66px 12px 46px; }
+.aurora { position: absolute; pointer-events: none; z-index: -1; width: min(630px,90vw); height: 250px; left: 50%; top: 0; transform: translateX(-50%); background: radial-gradient(ellipse at 30% 40%,var(--glow-indigo),transparent 70%), radial-gradient(ellipse at 75% 30%,var(--glow-violet),transparent 65%), radial-gradient(ellipse at 65% 80%,var(--glow-sky),transparent 65%); filter: blur(90px); }
+.eyebrow { display: inline-flex; gap: 8px; align-items: center; border: 1px solid var(--line); background: var(--surface); border-radius: 50px; padding: 5px 12px; font-size: 11px; color: var(--secondary); letter-spacing: .01em; }
+.hero h1 { font-size: clamp(56px,6vw,76px); font-weight: 650; line-height: 1.14; letter-spacing: -.04em; margin: 23px 0 18px; }
+.hero h1 span { color: var(--secondary); }
+.hero-description { color: var(--muted); font-size: 15px; line-height: 1.9; word-break: keep-all; }
+.hero-actions { display: flex; justify-content: center; align-items: center; gap: 20px; margin-top: 27px; }
+.primary-link { display: inline-flex; align-items: center; gap: 20px; background: var(--button-bg); color: var(--button-text); font-size: 13px; font-weight: 600; padding: 10px 17px; border-radius: 9px; border: 1px solid var(--line-strong); box-shadow: 0 2px 12px var(--shadow); }
+.hero-note { font-size: 11px; color: var(--muted); }
+.primary-link,button,.meal-card { transition: transform .18s ease, background .18s ease, filter .18s ease; }
+.primary-link:hover { transform: translateY(-2px); filter: brightness(1.08); }
+.dashboard { display: grid; grid-template-columns: 192px minmax(0,1fr); border: 1px solid var(--line-strong); border-radius: 18px; background: var(--panel); box-shadow: 0 24px 90px var(--shadow); overflow: hidden; }
+.sidebar { padding: 22px 13px; border-right: 1px solid var(--line); display: flex; flex-direction: column; background: var(--surface); }
+.workspace { display: flex; align-items: center; gap: 9px; padding: 0 7px 25px; font-size: 12px; font-weight: 600; }
+.workspace small { display: block; font-size: 10px; color: var(--muted); font-weight: 400; letter-spacing: .02em; }
+.side-label { margin: 8px 10px 10px; color: var(--muted); font-size: 10px; letter-spacing: .09em; }
+.side-link { display: flex; align-items: center; gap: 9px; padding: 9px 10px; margin-bottom: 4px; border: 1px solid transparent; border-radius: 7px; font-size: 12px; color: var(--secondary); }
+.side-link.active { background: var(--surface-hover); border-color: var(--line); color: var(--text); }
+.side-link:hover { background: var(--surface-hover); }
+.side-divider { height: 1px; background: var(--line); margin: 17px 8px; }
+.side-bottom { margin-top: auto; padding: 44px 8px 0; font-size: 10px; color: var(--muted); line-height: 1.9; }
+.side-bottom strong { font-weight: 500; color: var(--secondary); }
+.dashboard-main { min-width: 0; }
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 53px; padding: 12px 24px; border-bottom: 1px solid var(--line); font-size: 11px; color: var(--muted); }
+.breadcrumb { display: flex; gap: 12px; align-items: center; }
+.breadcrumb strong { color: var(--secondary); font-weight: 500; }
+.badge { display: inline-flex; align-items: center; gap: 6px; padding: 3px 8px; border-radius: 6px; border: 1px solid var(--line); background: var(--surface); font-size: 10px; color: var(--secondary); white-space: nowrap; }
+.dot { width: 5px; height: 5px; border-radius: 50%; background: var(--secondary); }
+.dashboard-content { padding: 25px 24px 20px; }
+.today { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.today > div { min-width: 0; flex: 1; }
+.section-kicker { color: var(--muted); font-size: 10px; letter-spacing: .12em; margin-bottom: 5px; }
+.today h2 { font-size: 20px; font-weight: 600; letter-spacing: -.04em; }
+time { display: block; color: var(--muted); font-size: 11px; margin-top: 7px; }
+button { display: inline-flex; gap: 7px; align-items: center; flex-shrink: 0; min-height: 38px; padding: 8px 12px; font-size: 11px; color: var(--secondary); background: var(--surface); border: 1px solid var(--line-strong); border-radius: 8px; }
+button:hover { background: var(--surface-hover); transform: translateY(-2px); color: var(--text); }
+button:disabled { cursor: wait; opacity: .5; transform: none; }
+.status-row { display: flex; align-items: flex-start; gap: 7px; margin: 19px 0 20px; font-size: 10px; color: var(--muted); }
+.status { min-height: 16px; }
+.status.is-error { color: var(--error); }
+.meal-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; }
+.meal-card { display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: 17px 15px 14px; scroll-margin-top: 20px; }
+.meal-card:hover { transform: translateY(-3px); background: var(--surface-hover); }
+.card-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-bottom: 15px; border-bottom: 1px solid var(--line); }
+.meal-icon { display: inline-grid; place-items: center; width: 30px; height: 30px; border: 1px solid var(--line); background: var(--surface); border-radius: 8px; margin-bottom: 12px; font-size: 16px; }
+.card-title { display: flex; align-items: baseline; gap: 7px; }
+.card-header h3 { font-size: 15px; font-weight: 600; letter-spacing: -.03em; }
+.meal-label { color: var(--muted); font-size: 10px; }
+.meal-number { color: var(--muted); font-size: 10px; font-variant-numeric: tabular-nums; }
+.menu { flex: 1; min-height: 235px; padding: 10px 0 18px; overflow-wrap: anywhere; }
+.menu ul { list-style: none; margin: 0; padding: 0; }
+.menu li { position: relative; padding: 9px 0 9px 12px; border-bottom: 1px solid var(--line); font-size: 11px; color: var(--secondary); line-height: 1.7; }
+.menu li:last-child { border: 0; }
+.dish-name { margin-right: 6px; }
+.allergen-tags { display: inline; }
+.allergen-tag { display: inline-block; vertical-align: baseline; margin: 2px 3px 2px 0; padding: 1px 5px; border: 1px solid var(--line); border-radius: 5px; background: var(--surface-hover); color: var(--secondary); font-size: 10px; line-height: 1.7; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.menu li::before { content: ''; position: absolute; left: 0; top: 17px; width: 3px; height: 3px; border-radius: 50%; background: var(--muted); }
+.empty { color: var(--muted); font-size: 11px; padding: 16px 0; line-height: 1.9; }
+.calories { border-top: 1px solid var(--line); padding-top: 12px; color: var(--secondary); font-size: 10px; }
+.calories::before { content: '🔥'; margin-right: 5px; }
+.dashboard-footer { display: flex; gap: 10px; justify-content: space-between; flex-wrap: wrap; margin-top: 18px; font-size: 10px; color: var(--muted); }
+.dashboard-footer a:hover,footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.details { display: grid; grid-template-columns: repeat(3,1fr); gap: 30px; padding: 28px 10px 29px; border-bottom: 1px solid var(--line); }
+.detail { display: flex; gap: 11px; align-items: flex-start; }
+.detail .emoji { font-size: 17px; }
+.detail h2 { font-size: 12px; font-weight: 500; margin-bottom: 3px; color: var(--secondary); }
+.detail p { font-size: 11px; color: var(--muted); word-break: keep-all; }
+footer { display: flex; justify-content: space-between; gap: 15px; padding: 23px 0 30px; color: var(--muted); font-size: 10px; }
+.settings { margin-bottom: 30px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.settings summary { padding: 15px 18px; cursor: pointer; color: var(--secondary); font-size: 13px; }
+.settings-form { padding: 0 18px 18px; }
+.settings-form label { display: block; margin: 6px 0; font-size: 12px; color: var(--secondary); }
+.settings-help, .settings-status { font-size: 11px; color: var(--muted); line-height: 1.8; }
+.settings-fields { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.settings-fields input { flex: 1 1 220px; min-width: 0; min-height: 40px; width: 100%; padding: 9px 12px; color: var(--text); background: var(--panel); border: 1px solid var(--line-strong); border-radius: 8px; font: inherit; font-size: 13px; }
+.settings-fields input::placeholder { color: var(--muted); }
+.settings-fields button { min-height: 40px; }
+.date-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-top: 12px; }
+.date-controls time { margin: 0 7px 0 0; }
+.date-controls button { justify-content: center; min-width: 36px; }
+.date-controls input { min-width: 0; max-width: 100%; min-height: 38px; padding: 6px 9px; border: 1px solid var(--line-strong); border-radius: 8px; font: inherit; font-size: 12px; background: var(--surface); color: var(--text); }
+.week-controls { display: flex; gap: 9px; flex-wrap: wrap; margin-top: 15px; }
+.week-days { display: grid; flex: 1 1 350px; grid-template-columns: repeat(7,minmax(0,1fr)); gap: 4px; }
+.week-day { display: block; min-width: 0; padding: 8px 2px; text-align: center; font-variant-numeric: tabular-nums; }
+.week-day.is-weekend { color: var(--muted); border-color: var(--line); }
+.week-day.is-selected { background: var(--surface-hover); color: var(--text); border-color: var(--secondary); box-shadow: inset 0 -2px var(--secondary); }
+.allergy-choices { display: grid; grid-template-columns: repeat(auto-fit,minmax(130px,1fr)); gap: 8px; border: 0; margin: 15px 0; padding: 0; }
+.allergy-choice { display: flex !important; align-items: center; gap: 8px; margin: 0 !important; min-height: 40px; padding: 8px; border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }
+.allergy-choice input { accent-color: var(--secondary); width: 16px; height: 16px; flex-shrink: 0; }
+.menu li.is-allergen { color: var(--allergy-text); background: var(--allergy-bg); border-radius: 6px; padding-right: 6px; }
+.menu li.is-allergen::before { background: var(--allergy-text); }
+.allergy-warning { display: block; color: var(--allergy-text); font-size: 10px; font-weight: 600; }
+.allergen-tag.is-matched { color: var(--allergy-text); border-color: var(--allergy-line); background: var(--allergy-bg); }
+.nutrition { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); color: var(--secondary); font-size: 11px; }
+.nutrition summary { cursor: pointer; min-height: 30px; padding-block: 4px; }
+.nutrition ul { list-style: none; padding: 0; margin: 8px 0 0; }
+.nutrition li { padding: 6px 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.nutrition li:last-child { border: 0; }
+@media (min-width: 1500px) { .hero { padding-top: 90px; padding-bottom: 60px; } }
+@media (max-width: 1000px) { .dashboard { grid-template-columns: 155px minmax(0,1fr); } .dashboard-content { padding: 22px 16px 18px; } .meal-card { padding: 14px 11px; } .card-title { gap: 4px; } }
+@media (max-width: 800px) { .dashboard { grid-template-columns: 1fr; } .sidebar { display: none; } .shell { width: calc(100% - 40px); } .hero { padding-top: 52px; } .details { gap: 18px; } }
+@media (max-width: 600px) {
+ .shell { width: calc(100% - 32px); } .site-nav { height: 68px; } .brand { font-size: 12px; } .nav-link { font-size: 11px; } .nav-link .nav-label { display: none; }
+ .hero { padding: 45px 0 35px; } .hero h1 { font-size: clamp(32px,8.5vw,50px); } .hero-description { font-size: 13px; } .hero-actions { gap: 12px; } .hero-note { font-size: 10px; }
+ .today { flex-wrap: wrap; align-items: flex-start; } .today > div { flex: 1 1 100%; } .date-controls time { flex-basis: 100%; } .date-controls input { flex: 1; width: 130px; } .settings-fields input { font-size: 16px; } .week-controls { gap: 8px; } button { min-height: 44px; }
+ .topbar { padding: 12px 16px; } .breadcrumb { gap: 8px; } .today h2 { font-size: 18px; } .meal-grid { grid-template-columns: 1fr; gap: 14px; }
+ .meal-card { padding: 18px; } .menu { min-height: 100px; } .menu li { font-size: 13px; padding-block: 10px; } .menu li::before { top: 20px; } .card-header h3 { font-size: 18px; } .meal-label,.calories,.empty { font-size: 12px; }
+ .details { grid-template-columns: 1fr; gap: 22px; padding: 26px 4px; } footer { flex-direction: column; gap: 8px; } .hero-description br { display: none; }
+}
+@media (max-width: 370px) { .hero-actions { flex-direction: column; } .today { align-items: flex-start; flex-direction: column; } .topbar .badge { display: none; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *,*::before,*::after { transition: none !important; } }
+
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <nav class="site-nav" aria-label="메인 메뉴">
+      <a class="brand" href="#"><span class="brand-icon emoji" aria-hidden="true">🍚</span><span id="school-name">부산중앙고등학교</span></a>
+      <a class="nav-link" href="#dashboard"><span class="nav-label">우리 학교 식단</span><span aria-hidden="true">↗</span></a>
+    </nav>
+    <main>
+      <header class="hero">
+        <div class="aurora" aria-hidden="true"></div>
+        <p class="eyebrow"><span class="emoji" aria-hidden="true">✨</span> 부산중앙고의 하루를 채우는 한 끼</p>
+        <h1>오늘의 식단.<br><span>한눈에, 든든하게.</span></h1>
+        <p class="hero-description">아침부터 저녁까지, 우리 학교 급식을 한곳에서.<br>메뉴와 칼로리를 확인하고 맛있는 하루를 준비하세요.</p>
+        <div class="hero-actions"><a class="primary-link" href="#dashboard">오늘 급식 보기 <span aria-hidden="true">↓</span></a><span class="hero-note">🍽️ 조식 · 중식 · 석식</span></div>
+      </header>
+      <section class="dashboard" id="dashboard" aria-label="오늘의 급식 대시보드">
+        <aside class="sidebar" aria-label="급식 바로가기">
+          <div class="workspace"><span class="brand-icon emoji" aria-hidden="true">🏫</span><span>중앙고 급식실<small>DAILY MEALS</small></span></div>
+          <p class="side-label">WORKSPACE</p>
+          <a class="side-link active" href="#dashboard" aria-current="page"><span aria-hidden="true">📋</span> 오늘의 급식</a>
+          <div class="side-divider"></div>
+          <p class="side-label">MEALS</p>
+          <a class="side-link" href="#breakfast"><span aria-hidden="true">🌤️</span> 조식 <span class="meal-number">01</span></a>
+          <a class="side-link" href="#lunch"><span aria-hidden="true">🍱</span> 중식 <span class="meal-number">02</span></a>
+          <a class="side-link" href="#dinner"><span aria-hidden="true">🌙</span> 석식 <span class="meal-number">03</span></a>
+          <div class="side-bottom"><span aria-hidden="true">🍀</span> 잘 먹고, 힘내는 하루.<br><strong>부산중앙고등학교</strong></div>
+        </aside>
+        <div class="dashboard-main">
+          <div class="topbar"><div class="breadcrumb"><span aria-hidden="true">▦</span><span>급식실</span><span aria-hidden="true">/</span><strong>오늘의 급식</strong></div><span class="badge"><span class="dot" aria-hidden="true"></span>5분 자동 갱신</span></div>
+          <div class="dashboard-content">
+            <div class="today"><div><p class="section-kicker" id="table-kicker">TODAY’S TABLE</p><h2>오늘은 어떤 메뉴일까요? <span class="emoji" aria-hidden="true">🥢</span></h2><div class="date-controls"><time id="today-date"></time><button type="button" id="previous-day" aria-label="이전 날짜" aria-keyshortcuts="ArrowLeft">◀</button><input type="date" id="meal-date" min="1900-01-01" max="2100-12-31" aria-label="급식 조회 날짜"><button type="button" id="next-day" aria-label="다음 날짜" aria-keyshortcuts="ArrowRight">▶</button></div></div><button type="button" id="refresh-button"><span aria-hidden="true">↻</span> 새로고침</button></div>
+            <div class="week-controls"><div class="week-days" id="week-days" role="group" aria-label="선택한 날짜가 속한 주의 요일"></div><button type="button" id="go-today">오늘</button></div>
+            <div class="status-row"><span aria-hidden="true">◷</span><p id="status" class="status" role="status" aria-live="polite">오늘의 급식을 불러오는 중입니다.</p></div>
+            <section class="meal-grid" id="meals" aria-label="끼니별 급식" aria-busy="true">
+              <article class="meal-card" id="breakfast" aria-labelledby="breakfast-title"><div><span class="meal-icon emoji" aria-hidden="true">🌤️</span></div><header class="card-header"><div class="card-title"><h3 id="breakfast-title">조식</h3><span class="meal-label">아침</span></div><span class="meal-number">01</span></header><div class="menu" id="menu-1"><p class="empty">불러오는 중…</p></div><p class="calories" id="calories-1">칼로리 확인 중</p><details class="nutrition" id="nutrition-1" hidden><summary>영양 정보 보기</summary><ul id="nutrition-list-1"></ul></details></article>
+              <article class="meal-card" id="lunch" aria-labelledby="lunch-title"><div><span class="meal-icon emoji" aria-hidden="true">🍱</span></div><header class="card-header"><div class="card-title"><h3 id="lunch-title">중식</h3><span class="meal-label">점심</span></div><span class="meal-number">02</span></header><div class="menu" id="menu-2"><p class="empty">불러오는 중…</p></div><p class="calories" id="calories-2">칼로리 확인 중</p><details class="nutrition" id="nutrition-2" hidden><summary>영양 정보 보기</summary><ul id="nutrition-list-2"></ul></details></article>
+              <article class="meal-card" id="dinner" aria-labelledby="dinner-title"><div><span class="meal-icon emoji" aria-hidden="true">🌙</span></div><header class="card-header"><div class="card-title"><h3 id="dinner-title">석식</h3><span class="meal-label">저녁</span></div><span class="meal-number">03</span></header><div class="menu" id="menu-3"><p class="empty">불러오는 중…</p></div><p class="calories" id="calories-3">칼로리 확인 중</p><details class="nutrition" id="nutrition-3" hidden><summary>영양 정보 보기</summary><ul id="nutrition-list-3"></ul></details></article>
+            </section>
+            <div class="dashboard-footer"><span>ⓘ 메뉴 옆 태그는 알레르기 번호와 식재료입니다.</span><span>🇰🇷 한국 시간 기준</span></div>
+          </div>
+        </div>
+      </section>
+      <section class="details" aria-label="급식 정보 안내">
+        <div class="detail"><span class="emoji" aria-hidden="true">📡</span><div><h2>새로운 식단, 자동으로.</h2><p>5분마다 나이스의 최신 정보를 조회해요.</p></div></div>
+        <div class="detail"><span class="emoji" aria-hidden="true">🥗</span><div><h2>메뉴부터 칼로리까지.</h2><p>하루 세 끼의 구성을 간편하게 확인해요.</p></div></div>
+        <div class="detail"><span class="emoji" aria-hidden="true">📱</span><div><h2>어디서든, 가볍게.</h2><p>휴대폰에서도 보기 편하게 정리했어요.</p></div></div>
+      </section>
+      <noscript><p class="status">급식 정보를 보려면 브라우저에서 JavaScript를 켜 주세요.</p></noscript>
+    </main>
+    <footer><p id="sample-source" hidden>예시 데이터 · 가상의 하루 식단 (메뉴·칼로리 모두 예시)</p><p id="api-source">데이터 출처 · <a href="https://open.neis.go.kr/portal/data/service/selectServicePage.do?infId=OPEN17320190722180924242823&amp;infSeq=1" target="_blank" rel="noopener noreferrer">나이스 교육정보 개방 포털 ↗</a> · 급식식단정보</p><p>학교 사정에 따라 식단이 변경될 수 있습니다.</p></footer>
+    <details class="settings" id="allergy-settings">
+      <summary>⚠️ 내 알레르기</summary>
+      <div class="settings-form">
+        <p class="settings-help" id="allergy-help">체크한 식재료가 포함된 메뉴를 ⚠ 표시와 붉은색으로 강조합니다. 선택은 이 브라우저에 저장됩니다.</p>
+        <div class="allergy-choices" id="allergy-choices" role="group" aria-label="내 알레르기 1번부터 19번" aria-describedby="allergy-help"></div>
+        <p class="settings-status" id="allergy-status" role="status" aria-live="polite"></p>
+      </div>
+    </details>
+    <details class="settings" id="settings">
+      <summary>⚙️ 설정</summary>
+      <form class="settings-form" id="settings-form" autocomplete="off">
+        <p class="settings-help" id="api-key-help">입력한 키는 이 브라우저의 localStorage에만 저장되며, 급식 조회 시 나이스 API로 전송됩니다. 비워서 저장하면 키 없이 조회합니다.</p>
+        <label for="api-key">나이스 인증키</label>
+        <div class="settings-fields">
+          <input type="password" id="api-key" name="neis-api-key" placeholder="인증키 입력 (선택)" autocomplete="off" spellcheck="false" autocapitalize="off" aria-describedby="api-key-help settings-status">
+          <button type="submit">저장</button>
+          <button type="button" id="delete-api-key">키 삭제</button>
+        </div>
+        <p class="settings-status" id="settings-status" role="status" aria-live="polite"></p>
+      </form>
+    </details>
+  </div>
+  <!-- sample-data.js를 내장해 인터넷 연결 없이도 예시 식단을 표시합니다. -->
+  <script>
+// 통신 실패 시에만 표시하는 가상의 하루 식단입니다.
+// 실제 부산중앙고등학교 식단이 아니며, 메뉴와 칼로리 모두 예시입니다.
+const SAMPLE_MEALS = [
+  {
+    MMEAL_SC_CODE: "1",
+    MMEAL_SC_NM: "조식",
+    DDISH_NM: "쌀밥<br/>소고기미역국 (5.6.16)<br/>달걀말이 (1)<br/>배추김치 (9)<br/>바나나",
+    CAL_INFO: "650 Kcal",
+    NTR_INFO: "탄수화물(g) : 90<br/>단백질(g) : 25<br/>지방(g) : 21",
+  },
+  {
+    MMEAL_SC_CODE: "2",
+    MMEAL_SC_NM: "중식",
+    DDISH_NM: "현미밥<br/>된장국 (5.6)<br/>돼지불고기 (5.6.10)<br/>양배추샐러드 (1.5)<br/>배추김치 (9)<br/>사과",
+    CAL_INFO: "850 Kcal",
+    NTR_INFO: "탄수화물(g) : 110<br/>단백질(g) : 40<br/>지방(g) : 28",
+  },
+  {
+    MMEAL_SC_CODE: "3",
+    MMEAL_SC_NM: "석식",
+    DDISH_NM: "김치볶음밥 (5.9)<br/>달걀국 (1)<br/>닭강정 (5.6.15)<br/>깍두기 (9)<br/>요구르트 (2)",
+    CAL_INFO: "780 Kcal",
+    NTR_INFO: "탄수화물(g) : 100<br/>단백질(g) : 35<br/>지방(g) : 27",
+  },
+];
+
+  </script>
+  <!-- app.js와 동일한 실행 코드 -->
+  <script>
+const SCHOOL = { officeCode: "C10", schoolCode: "7150107", name: "부산중앙고등학교" };
+
+const API_URL = "https://open.neis.go.kr/hub/mealServiceDietInfo";
+const REFRESH_INTERVAL = 5 * 60 * 1000;
+const ALLERGENS = {
+  1: "난류", 2: "우유", 3: "메밀", 4: "땅콩", 5: "대두", 6: "밀",
+  7: "고등어", 8: "게", 9: "새우", 10: "돼지고기", 11: "복숭아",
+  12: "토마토", 13: "아황산류", 14: "호두", 15: "닭고기", 16: "쇠고기",
+  17: "오징어", 18: "조개류", 19: "잣",
+};
+const dateElement = document.querySelector("#today-date");
+const statusElement = document.querySelector("#status");
+const mealsElement = document.querySelector("#meals");
+const refreshButton = document.querySelector("#refresh-button");
+const settingsForm = document.querySelector("#settings-form");
+const apiKeyInput = document.querySelector("#api-key");
+const settingsStatus = document.querySelector("#settings-status");
+const API_KEY_STORAGE = "jungang-neis-api-key";
+const ALLERGY_STORAGE = "jungang-meal-allergies";
+const dateInput = document.querySelector("#meal-date");
+const weekDays = document.querySelector("#week-days");
+const allergyChoices = document.querySelector("#allergy-choices");
+const allergyStatus = document.querySelector("#allergy-status");
+let knownToday = getKoreanDate();
+let selectedDate = knownToday;
+let latestRequest = 0;
+let activeController;
+let currentRows = [];
+let currentMessage;
+let currentIsSample = false;
+let selectedAllergens = readAllergies();
+
+document.querySelector("#school-name").textContent = SCHOOL.name;
+document.title = `${SCHOOL.name} | 오늘의 급식`;
+
+function readApiKey() {
+  try {
+    return (localStorage.getItem(API_KEY_STORAGE) || "").trim();
+  } catch {
+    settingsStatus.textContent = "브라우저 저장소를 사용할 수 없습니다. 키 없이 조회합니다.";
+    return "";
+  }
+}
+
+function updateSettingsStatus() {
+  const key = readApiKey();
+  if (key) settingsStatus.textContent = "이 브라우저에 인증키가 저장되어 있습니다.";
+  else if (!settingsStatus.textContent.includes("저장소")) {
+    settingsStatus.textContent = "저장된 인증키가 없습니다. 키 없이 조회합니다.";
+  }
+}
+
+function reloadWithSettings() {
+  loadMeals();
+}
+
+function saveApiKey(value) {
+  try {
+    const key = value.trim();
+    if (key) localStorage.setItem(API_KEY_STORAGE, key);
+    else localStorage.removeItem(API_KEY_STORAGE);
+    apiKeyInput.value = "";
+    settingsStatus.textContent = key
+      ? "인증키를 이 브라우저에 저장했습니다. 다시 조회합니다."
+      : "인증키를 삭제했습니다. 키 없이 다시 조회합니다.";
+    reloadWithSettings();
+  } catch {
+    apiKeyInput.value = "";
+    settingsStatus.textContent = "브라우저 저장소에 접근할 수 없어 변경하지 못했습니다. 저장소 설정을 확인해 주세요.";
+  }
+}
+
+settingsForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  saveApiKey(apiKeyInput.value);
+});
+document.querySelector("#delete-api-key").addEventListener("click", () => saveApiKey(""));
+document.querySelector("#settings").addEventListener("toggle", (event) => {
+  if (!event.target.open) apiKeyInput.value = "";
+});
+window.addEventListener("storage", (event) => {
+  if (event.key === API_KEY_STORAGE || event.key === null) {
+    apiKeyInput.value = "";
+    settingsStatus.textContent = "";
+    updateSettingsStatus();
+    reloadWithSettings();
+  }
+});
+updateSettingsStatus();
+
+function readAllergies() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(ALLERGY_STORAGE) || "[]");
+    return new Set(Array.isArray(saved) ? saved.filter((n) => Number.isInteger(n) && ALLERGENS[n]) : []);
+  } catch {
+    return new Set();
+  }
+}
+
+function renderAllergyChoices() {
+  allergyChoices.replaceChildren();
+  for (const [code, label] of Object.entries(ALLERGENS)) {
+    const wrapper = document.createElement("label");
+    wrapper.className = "allergy-choice";
+    const input = document.createElement("input");
+    input.type = "checkbox";
+    input.id = `allergy-${code}`;
+    input.name = "allergies";
+    input.value = code;
+    input.checked = selectedAllergens.has(Number(code));
+    const text = document.createElement("span");
+    text.textContent = `${code} ${label}`;
+    wrapper.append(input, text);
+    allergyChoices.append(wrapper);
+  }
+}
+
+allergyChoices.addEventListener("change", (event) => {
+  if (event.target.type !== "checkbox") return;
+  const code = Number(event.target.value);
+  if (!ALLERGENS[code]) return;
+  if (event.target.checked) selectedAllergens.add(code);
+  else selectedAllergens.delete(code);
+  try {
+    localStorage.setItem(ALLERGY_STORAGE, JSON.stringify([...selectedAllergens].sort((a, b) => a - b)));
+    allergyStatus.textContent = `${selectedAllergens.size}개 선택 · 이 브라우저에 저장했습니다.`;
+  } catch {
+    allergyStatus.textContent = "저장소를 사용할 수 없어 이번 화면에만 적용합니다.";
+  }
+  renderMeals(currentRows, currentMessage, currentIsSample);
+});
+window.addEventListener("storage", (event) => {
+  if (event.key === ALLERGY_STORAGE || event.key === null) {
+    selectedAllergens = readAllergies();
+    renderAllergyChoices();
+    allergyStatus.textContent = `${selectedAllergens.size}개 선택`;
+    renderMeals(currentRows, currentMessage, currentIsSample);
+  }
+});
+renderAllergyChoices();
+allergyStatus.textContent = `${selectedAllergens.size}개 선택`;
+
+function toIsoDate(date) {
+  return `${date.slice(0, 4)}-${date.slice(4, 6)}-${date.slice(6, 8)}`;
+}
+
+function shiftDate(date, days) {
+  const value = new Date(`${toIsoDate(date)}T12:00:00Z`);
+  value.setUTCDate(value.getUTCDate() + days);
+  return value.toISOString().slice(0, 10).replaceAll("-", "");
+}
+
+function selectDate(date) {
+  if (!/^\d{8}$/.test(date) || date < "19000101" || date > "21001231") return;
+  const value = new Date(`${toIsoDate(date)}T12:00:00Z`);
+  if (Number.isNaN(value.getTime()) || value.toISOString().slice(0, 10) !== toIsoDate(date)) return;
+  selectedDate = date;
+  loadMeals();
+}
+
+document.querySelector("#previous-day").addEventListener("click", () => selectDate(shiftDate(selectedDate, -1)));
+document.querySelector("#next-day").addEventListener("click", () => selectDate(shiftDate(selectedDate, 1)));
+document.querySelector("#go-today").addEventListener("click", () => selectDate(getKoreanDate()));
+dateInput.addEventListener("change", () => {
+  selectDate(dateInput.value.replaceAll("-", ""));
+  dateInput.value = toIsoDate(selectedDate);
+});
+document.addEventListener("keydown", (event) => {
+  if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.isComposing) return;
+  if (event.target.closest("input, textarea, select, [contenteditable]:not([contenteditable='false'])")) return;
+  if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+  event.preventDefault();
+  selectDate(shiftDate(selectedDate, event.key === "ArrowLeft" ? -1 : 1));
+});
+
+function renderWeek(date) {
+  const day = new Date(`${toIsoDate(date)}T12:00:00Z`).getUTCDay();
+  const monday = shiftDate(date, -((day + 6) % 7));
+  const labels = ["월", "화", "수", "목", "금", "토", "일"];
+  // 버튼을 재사용해 키보드로 이동할 때도 초점을 유지합니다.
+  labels.forEach((label, index) => {
+    let button = weekDays.children[index];
+    if (!button) {
+      button = document.createElement("button");
+      button.type = "button";
+      button.addEventListener("click", () => selectDate(button.dataset.date));
+      weekDays.append(button);
+    }
+    const target = shiftDate(monday, index);
+    button.dataset.date = target;
+    button.className = `week-day${index >= 5 ? " is-weekend" : ""}${target === date ? " is-selected" : ""}`;
+    button.textContent = `${label} ${Number(target.slice(6))}`;
+    button.setAttribute("aria-label", `${toIsoDate(target)} ${label}요일`);
+    button.setAttribute("aria-pressed", String(target === date));
+  });
+}
+
+// 기기의 시간대와 관계없이 한국의 오늘 날짜로 조회합니다.
+function getKoreanDate() {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit",
+  }).formatToParts(new Date());
+  const values = Object.fromEntries(parts.map(({ type, value }) => [type, value]));
+  return `${values.year}${values.month}${values.day}`;
+}
+
+function showDate(date) {
+  const isoDate = `${date.slice(0, 4)}-${date.slice(4, 6)}-${date.slice(6, 8)}`;
+  dateElement.dateTime = isoDate;
+  dateElement.textContent = new Intl.DateTimeFormat("ko-KR", {
+    timeZone: "Asia/Seoul", year: "numeric", month: "long", day: "numeric", weekday: "long",
+  }).format(new Date(`${isoDate}T12:00:00+09:00`));
+  dateInput.value = isoDate;
+  renderWeek(date);
+  document.querySelector("#previous-day").disabled = date === "19000101";
+  document.querySelector("#next-day").disabled = date === "21001231";
+  document.querySelector("#table-kicker").textContent = date === getKoreanDate() ? "TODAY’S TABLE" : "DAILY TABLE";
+}
+
+// 메뉴 끝의 (1.5.6), 1.5.6. 등을 분리합니다. 메뉴 안의 일반 숫자는 유지합니다.
+function parseDish(dish) {
+  let name = dish.trim();
+  const allergens = new Set();
+  while (name) {
+    const suffix = name.match(/\(\s*(\d+(?:\s*[.,]\s*\d+)*[.,]?)\s*\)\s*$|(\d+(?:\s*\.\s*\d+)+\.?|\d+\.)\s*$/);
+    if (!suffix) break;
+    const codes = (suffix[1] || suffix[2]).match(/\d+/g).map(Number);
+    // 알 수 없는 번호는 원문에 남겨 정보가 유실되지 않게 합니다.
+    if (codes.some((code) => !ALLERGENS[code])) break;
+    codes.forEach((code) => allergens.add(code));
+    name = name.slice(0, suffix.index).trim();
+  }
+  return { name, allergens: [...allergens].sort((a, b) => a - b) };
+}
+
+function renderMeals(rows, message = "등록된 급식이 없습니다.", isSample = false) {
+  currentRows = rows;
+  currentMessage = message;
+  currentIsSample = isSample;
+  document.querySelector("#api-source").hidden = isSample;
+  document.querySelector("#sample-source").hidden = !isSample;
+  for (const code of ["1", "2", "3"]) {
+    const menuElement = document.querySelector(`#menu-${code}`);
+    const caloriesElement = document.querySelector(`#calories-${code}`);
+    const nutritionElement = document.querySelector(`#nutrition-${code}`);
+    const nutritionList = document.querySelector(`#nutrition-list-${code}`);
+    const wasOpen = nutritionElement.open;
+    nutritionList.replaceChildren();
+    const nutrients = splitMealLines(rows.find((row) => String(row.MMEAL_SC_CODE) === code)?.NTR_INFO);
+    nutritionElement.hidden = !rows.some((row) => String(row.MMEAL_SC_CODE) === code);
+    nutritionElement.open = wasOpen;
+    for (const nutrient of nutrients) {
+      const line = document.createElement("li");
+      line.textContent = nutrient;
+      nutritionList.append(line);
+    }
+    if (!nutrients.length) {
+      const line = document.createElement("li");
+      line.textContent = "영양 정보가 없습니다.";
+      nutritionList.append(line);
+    }
+    const meal = rows.find((row) => String(row.MMEAL_SC_CODE) === code);
+    menuElement.replaceChildren();
+
+    if (isSample) {
+      const badge = document.createElement("span");
+      badge.className = "badge";
+      badge.textContent = "예시 데이터";
+      menuElement.append(badge);
+    }
+
+    if (!meal) {
+      const empty = document.createElement("p");
+      empty.className = "empty";
+      empty.textContent = message;
+      menuElement.append(empty);
+      caloriesElement.textContent = "칼로리 정보 없음";
+      continue;
+    }
+
+    const dishes = splitMealLines(meal.DDISH_NM);
+    const list = document.createElement("ul");
+    for (const dish of dishes) {
+      const item = document.createElement("li");
+      const parsed = parseDish(dish);
+      const matches = parsed.allergens.filter((code) => selectedAllergens.has(code));
+      if (matches.length) {
+        item.className = "is-allergen";
+        const warning = document.createElement("span");
+        warning.className = "allergy-warning";
+        warning.textContent = "⚠ 내 알레르기 포함 ";
+        item.append(warning);
+      }
+      const name = document.createElement("span");
+      name.className = "dish-name";
+      // API의 메뉴는 HTML로 삽입하지 않고 텍스트로 표시합니다.
+      name.textContent = parsed.name;
+      item.append(name);
+      if (parsed.allergens.length) {
+        const tags = document.createElement("span");
+        tags.className = "allergen-tags";
+        tags.setAttribute("role", "group");
+        tags.setAttribute("aria-label", "알레르기 유발 식재료");
+        for (const code of parsed.allergens) {
+          const tag = document.createElement("span");
+          tag.className = `allergen-tag${selectedAllergens.has(code) ? " is-matched" : ""}`;
+          tag.textContent = `${code} ${ALLERGENS[code]}`;
+          tags.append(tag);
+        }
+        item.append(tags);
+      }
+      list.append(item);
+    }
+    if (dishes.length) {
+      menuElement.append(list);
+    } else {
+      const empty = document.createElement("p");
+      empty.className = "empty";
+      empty.textContent = "메뉴 정보가 없습니다.";
+      menuElement.append(empty);
+    }
+    caloriesElement.textContent = meal.CAL_INFO ? `열량 · ${meal.CAL_INFO}` : "칼로리 정보 없음";
+  }
+}
+
+function splitMealLines(value) {
+  return String(value || "").split(/<br\s*\/?\s*>|&lt;br\s*\/?\s*&gt;|\r?\n/gi)
+    .map((line) => line.trim()).filter(Boolean);
+}
+
+async function loadMeals() {
+  const requestId = ++latestRequest;
+  activeController?.abort();
+  refreshButton.disabled = true;
+  mealsElement.setAttribute("aria-busy", "true");
+  statusElement.classList.remove("is-error");
+  statusElement.textContent = "선택한 날짜의 급식을 불러오는 중입니다.";
+  const today = getKoreanDate();
+  if (selectedDate === knownToday) selectedDate = today;
+  knownToday = today;
+  const date = selectedDate;
+  showDate(date);
+  renderMeals([], "불러오는 중…");
+  for (const code of ["1", "2", "3"]) document.querySelector(`#nutrition-${code}`).open = false;
+  // 저장된 키가 없으면 기존과 같이 인증키 없이 조회합니다.
+  const params = new URLSearchParams({
+    Type: "json", pIndex: "1", pSize: "5",
+    ATPT_OFCDC_SC_CODE: SCHOOL.officeCode,
+    SD_SCHUL_CODE: SCHOOL.schoolCode,
+    MLSV_YMD: date,
+  });
+  const apiKey = readApiKey();
+  if (apiKey) params.set("KEY", apiKey);
+  const controller = new AbortController();
+  activeController = controller;
+  const timeout = setTimeout(() => controller.abort(), 15000);
+
+  try {
+    const response = await fetch(`${API_URL}?${params}`, {
+      signal: controller.signal, cache: "no-store",
+    });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const data = await response.json();
+    if (requestId !== latestRequest) return;
+    const blocks = data.mealServiceDietInfo;
+    const result = data.RESULT || blocks?.find((block) => block.head)?.head
+      ?.find((entry) => entry.RESULT)?.RESULT;
+    if (result?.CODE === "INFO-200") {
+      const message = date === getKoreanDate() ? "오늘은 급식이 없어요" : "이날은 급식이 없어요";
+      renderMeals([], message);
+      statusElement.textContent = message;
+      return;
+    }
+    if (result && result.CODE !== "INFO-000") throw new Error(result.CODE);
+    const rows = blocks?.find((block) => Array.isArray(block.row))?.row;
+    if (!Array.isArray(rows)) throw new Error("급식 응답 형식을 확인할 수 없습니다.");
+    const todayMeals = rows.filter((row) => row.MLSV_YMD === date);
+    if (!todayMeals.length) {
+      const message = date === getKoreanDate() ? "오늘은 급식이 없어요" : "이날은 급식이 없어요";
+      renderMeals([], message);
+      statusElement.textContent = message;
+      return;
+    }
+    renderMeals(todayMeals);
+    const updatedAt = new Intl.DateTimeFormat("ko-KR", {
+      timeZone: "Asia/Seoul", hour: "2-digit", minute: "2-digit",
+    }).format(new Date());
+    statusElement.textContent = `${updatedAt} 조회 완료 · 5분마다 자동으로 갱신합니다.`;
+  } catch {
+    if (requestId !== latestRequest) return;
+    // 통신 오류 객체에는 요청 URL과 키가 포함될 수 있으므로 로그에 남기지 않습니다.
+    renderMeals(SAMPLE_MEALS, undefined, true);
+    statusElement.classList.add("is-error");
+    statusElement.textContent = "예시 데이터 · 급식 정보를 불러오지 못해 가상의 하루 식단을 표시합니다. 선택한 날짜의 실제 급식이 아닙니다. 연결 후 새로고침해 주세요.";
+  } finally {
+    clearTimeout(timeout);
+    if (requestId === latestRequest) {
+      refreshButton.disabled = false;
+      mealsElement.setAttribute("aria-busy", "false");
+      // 오늘을 보고 있다가 자정이 지나면 새 오늘로 갱신합니다.
+      if (date === knownToday && knownToday !== getKoreanDate()) loadMeals();
+    }
+  }
+}
+
+refreshButton.addEventListener("click", loadMeals);
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) loadMeals();
+});
+setInterval(() => { if (!document.hidden) loadMeals(); }, REFRESH_INTERVAL);
+loadMeals();
+
+  </script>
+</body>
+</html>
+
